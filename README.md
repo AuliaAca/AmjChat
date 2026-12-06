@@ -9,9 +9,9 @@ School of Computer Science, BINUS University, 2025/2026
 
 | Anggota | Peran |
 | --- | --- |
-| Aulia Aca Azzahra | Database, backend, pelatihan model |
-| Jolin Takeshia | UI/UX, frontend |
-| Matthew | Evaluasi, analisis, laporan |
+| Aulia Aca Azzahra | Backend & database |
+| Jolin Takeshia | Frontend & UI/UX |
+| Matthew | AI & evaluation |
 
 ## Komponen deep learning
 
@@ -24,10 +24,44 @@ penilaian langsung dari audio mentah.
 | Arsitektur | wav2vec2-base + attention pooling + MLP head, 4 target |
 | Baseline | 36 fitur akustik buatan tangan + regresi Ridge |
 | Metrik | Koefisien korelasi Pearson per dimensi, MSE sebagai pendukung |
-| Notebook | `training/amjchat_training.ipynb` (beserta output) |
+| Notebook | `training/amjchat_training.ipynb`, beserta seluruh output ([buka di Colab](https://colab.research.google.com/github/AuliaAca/AmjChat/blob/main/training/amjchat_training.ipynb)) |
 
-Checkpoint model tidak disertakan di repo ini karena ukurannya melebihi batas
-GitHub. Unduh dari: `[tautan Releases atau Google Drive]`
+## Hasil
+
+Koefisien korelasi Pearson pada test set, 2.500 ucapan yang tidak pernah
+dilihat selama pelatihan. Semakin tinggi semakin baik.
+
+| Model | accuracy | fluency | prosodic | total | rata-rata r |
+| --- | --- | --- | --- | --- | --- |
+| Tebakan rata-rata | 0,000 | 0,000 | 0,000 | 0,000 | 0,000 |
+| Baseline: fitur tangan + Ridge | 0,568 | 0,696 | 0,665 | 0,596 | 0,631 |
+| wav2vec2, encoder beku | 0,587 | 0,671 | 0,671 | 0,605 | 0,633 |
+| wav2vec2, fine-tune 4 layer | 0,685 | 0,760 | 0,759 | 0,704 | **0,727** |
+
+Temuan utamanya: encoder beku (0,633) hampir sama saja dengan baseline Ridge
+(0,631). Artinya keunggulan tidak datang dari representasi wav2vec2 yang sudah
+jadi, melainkan dari proses fine-tune itu sendiri. Fine-tune menaikkan jumlah
+parameter terlatih dari 0,3 juta ke 28,6 juta, dan menambah 0,094 pada r
+rata-rata.
+
+Angka 0,727 berada di dalam rentang yang dilaporkan literatur untuk
+speechocean762, yaitu 0,65 sampai 0,76.
+
+Rincian lengkap beserta MSE ada di `training/hasil_perbandingan.csv` dan
+`training/perbandingan.png`.
+
+## Tautan
+
+| | |
+| --- | --- |
+| Dataset | [speechocean762, OpenSLR SLR101](https://www.openslr.org/101) |
+| Notebook di Colab | [buka](https://colab.research.google.com/github/AuliaAca/AmjChat/blob/main/training/amjchat_training.ipynb) |
+| Checkpoint model | `[belum diunggah]` |
+| Video demo | `[belum ada]` |
+| Laporan | `[belum ada]` |
+
+Checkpoint model tidak ikut disimpan di repo ini karena ukurannya 361 MB,
+sedangkan GitHub menolak berkas di atas 100 MB.
 
 ## Arsitektur sistem
 
