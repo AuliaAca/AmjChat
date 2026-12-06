@@ -9,9 +9,9 @@ School of Computer Science, BINUS University, 2025/2026
 
 | Anggota | Peran |
 | --- | --- |
-| Aulia Aca Azzahra | Backend & database |
 | Jolin Takeshia | Frontend & UI/UX |
 | Matthew | AI & evaluation |
+| Aulia Aca Azzahra | Database & backend |
 
 ## Komponen deep learning
 
