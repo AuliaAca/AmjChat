@@ -1,0 +1,5 @@
+model,accuracy,fluency,prosodic,total,rata-rata r,mse_accuracy,mse_fluency,mse_prosodic,mse_total
+Tebakan rata-rata,0.0,0.0,0.0,0.0,0.0,2.372,2.043,2.06,2.407
+Baseline: fitur tangan + Ridge,0.568,0.696,0.665,0.596,0.631,1.681,1.047,1.151,1.602
+wav2vec2 (encoder beku),0.587,0.671,0.671,0.605,0.633,1.6,1.146,1.193,1.592
+wav2vec2 (fine-tune 4 layer),0.685,0.76,0.759,0.704,0.727,1.317,0.867,0.897,1.275
