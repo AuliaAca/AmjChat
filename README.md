@@ -55,7 +55,8 @@ Rincian lengkap beserta MSE ada di `training/hasil_perbandingan.csv` dan
 | | |
 | --- | --- |
 | Dataset | [speechocean762, OpenSLR SLR101](https://www.openslr.org/101) |
-| Notebook di Colab | [buka](https://colab.research.google.com/github/AuliaAca/AmjChat/blob/main/training/amjchat_training.ipynb) |
+| Notebook asli di Colab | [buka](https://colab.research.google.com/drive/1i5n2A7aOEv0uqfU3et05Gxzz3M8CBZNq?usp=sharing) |
+| Notebook versi repo | [buka di Colab](https://colab.research.google.com/github/AuliaAca/AmjChat/blob/main/training/amjchat_training.ipynb) |
 | Checkpoint model | `[belum diunggah]` |
 | Video demo | `[belum ada]` |
 | Laporan | `[belum ada]` |
