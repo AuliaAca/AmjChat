@@ -57,12 +57,13 @@ Rincian lengkap beserta MSE ada di `training/hasil_perbandingan.csv` dan
 | Dataset | [speechocean762, OpenSLR SLR101](https://www.openslr.org/101) |
 | Notebook asli di Colab | [buka](https://colab.research.google.com/drive/1i5n2A7aOEv0uqfU3et05Gxzz3M8CBZNq?usp=sharing) |
 | Notebook versi repo | [buka di Colab](https://colab.research.google.com/github/AuliaAca/AmjChat/blob/main/training/amjchat_training.ipynb) |
-| Checkpoint model | `[belum diunggah]` |
 | Video demo | `[belum ada]` |
 | Laporan | `[belum ada]` |
 
-Checkpoint model tidak ikut disimpan di repo ini karena ukurannya 361 MB,
-sedangkan GitHub menolak berkas di atas 100 MB.
+Checkpoint model terlatih tidak disertakan di repo ini: ukurannya 361 MB,
+sedangkan GitHub menolak berkas di atas 100 MB. Backend tetap berjalan tanpa
+checkpoint, `speech_model.py` akan melewati skor model dan memakai skor
+heuristik saja. Seluruh bukti pelatihan ada di notebook beserta outputnya.
 
 ## Arsitektur sistem
 
