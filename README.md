@@ -24,7 +24,7 @@ penilaian langsung dari audio mentah.
 | Arsitektur | wav2vec2-base + attention pooling + MLP head, 4 target |
 | Baseline | 36 fitur akustik buatan tangan + regresi Ridge |
 | Metrik | Koefisien korelasi Pearson per dimensi, MSE sebagai pendukung |
-| Notebook | `amjchat_training.ipynb` (beserta output) |
+| Notebook | `training/amjchat_training.ipynb` (beserta output) |
 
 Checkpoint model tidak disertakan di repo ini karena ukurannya melebihi batas
 GitHub. Unduh dari: `[tautan Releases atau Google Drive]`
@@ -45,7 +45,17 @@ React  --- POST audio (202) --->  FastAPI  --- INSERT --->  PostgreSQL
 API tidak pernah menunggu evaluasi selesai. Evaluasi memakan 5-20 detik, jadi
 dikerjakan worker secara asinkron; klien melakukan polling sampai hasilnya siap.
 
-## Struktur berkas
+## Struktur repositori
+
+```
+be/         backend: API, worker, basis data, pemuat model
+fe/         frontend React
+training/   notebook pelatihan model dan hasil eksperimen
+```
+
+Seluruh perintah di bawah dijalankan dari dalam folder `be/`.
+
+## Struktur berkas backend
 
 | Berkas | Isi |
 | --- | --- |
@@ -83,6 +93,7 @@ brew install ffmpeg postgresql
 ### Pemasangan
 
 ```bash
+cd be
 pip install -r requirements.txt
 
 cp .env.example .env
@@ -98,6 +109,7 @@ psql -d amjchat -f seed_questions.sql
 Dua terminal terpisah:
 
 ```bash
+cd be
 uvicorn main:app --reload --port 8000   # terminal 1
 python worker.py                         # terminal 2
 ```
@@ -109,6 +121,7 @@ Dokumentasi API otomatis: <http://localhost:8000/docs>
 ### Test otomatis
 
 ```bash
+cd be
 pytest                 # 29 test unit, tanpa database
 ```
 
