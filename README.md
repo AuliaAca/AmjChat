@@ -7,11 +7,11 @@ kelancaran, intonasi, tata bahasa, dan kosakata beserta umpan balik.
 **COMP6826001 - Deep Learning**
 School of Computer Science, BINUS University, 2025/2026
 
-| Anggota | NIM | Peran |
-| --- | --- | --- |
-| [nama] | [nim] | Database, backend, pelatihan model |
-| [nama] | [nim] | UI/UX, frontend |
-| [nama] | [nim] | Evaluasi, analisis, laporan |
+| Anggota | Peran |
+| --- | --- |
+| Aulia Aca Azzahra | Database, backend, pelatihan model |
+| Jolin Takeshia | UI/UX, frontend |
+| Matthew | Evaluasi, analisis, laporan |
 
 ## Komponen deep learning
 
