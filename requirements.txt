@@ -1,0 +1,29 @@
+# AmjChat - backend
+# pip install -r requirements.txt
+#
+# Butuh ffmpeg di PATH juga (bukan paket pip):
+#   Ubuntu/WSL : sudo apt install ffmpeg
+#   macOS      : brew install ffmpeg
+
+# --- API (main.py) ---
+fastapi
+uvicorn[standard]
+psycopg[binary,pool]
+pydantic-settings
+email-validator          # dibutuhkan EmailStr di schemas.py
+python-multipart         # dibutuhkan UploadFile untuk upload audio
+bcrypt                   # dipakai langsung, bukan lewat passlib
+pyjwt
+
+# --- Worker (worker.py) ---
+faster-whisper
+transformers            # dibutuhkan speech_model.py untuk memuat wav2vec2
+torch                   # model penilaian terlatih
+librosa
+soundfile
+numpy
+google-genai
+
+# --- Pengembangan & testing ---
+pytest
+httpx                   # dibutuhkan TestClient FastAPI
