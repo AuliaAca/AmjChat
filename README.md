@@ -1,0 +1,154 @@
+# AmjChat
+
+Penilaian ujian lisan Bahasa Inggris otomatis. Mahasiswa menjawab pertanyaan
+terbuka secara lisan, sistem mentranskripsi jawabannya dan memberi skor
+kelancaran, intonasi, tata bahasa, dan kosakata beserta umpan balik.
+
+**COMP6826001 - Deep Learning**
+School of Computer Science, BINUS University, 2025/2026
+
+| Anggota | NIM | Peran |
+| --- | --- | --- |
+| [nama] | [nim] | Database, backend, pelatihan model |
+| [nama] | [nim] | UI/UX, frontend |
+| [nama] | [nim] | Evaluasi, analisis, laporan |
+
+## Komponen deep learning
+
+Model regresi multi-target berbasis **wav2vec2** yang memprediksi skor
+penilaian langsung dari audio mentah.
+
+| | |
+| --- | --- |
+| Dataset | speechocean762 - 5.000 ucapan, 250 penutur non-native, dinilai 5 pakar independen. Lisensi CC BY 4.0 ([OpenSLR SLR101](https://www.openslr.org/101)) |
+| Arsitektur | wav2vec2-base + attention pooling + MLP head, 4 target |
+| Baseline | 36 fitur akustik buatan tangan + regresi Ridge |
+| Metrik | Koefisien korelasi Pearson per dimensi, MSE sebagai pendukung |
+| Notebook | `amjchat_training.ipynb` (beserta output) |
+
+Checkpoint model tidak disertakan di repo ini karena ukurannya melebihi batas
+GitHub. Unduh dari: `[tautan Releases atau Google Drive]`
+
+## Arsitektur sistem
+
+Dua proses terpisah berbagi satu basis data PostgreSQL.
+
+```
+React  --- POST audio (202) --->  FastAPI  --- INSERT --->  PostgreSQL
+  |                                                             |
+  +--- GET polling tiap 2 detik ---+                            |
+                                                                |
+            Worker (proses terpisah)  <------ claim job --------+
+            ffmpeg -> faster-whisper -> librosa -> model terlatih
+```
+
+API tidak pernah menunggu evaluasi selesai. Evaluasi memakan 5-20 detik, jadi
+dikerjakan worker secara asinkron; klien melakukan polling sampai hasilnya siap.
+
+## Struktur berkas
+
+| Berkas | Isi |
+| --- | --- |
+| `schema.sql` | DDL seluruh tabel dan index |
+| `seed_questions.sql` | 30 soal awal |
+| `config.py` | Pembacaan `.env` |
+| `db.py` | Connection pool psycopg |
+| `auth.py` | Hash password, JWT, dependency `current_user` |
+| `schemas.py` | Model Pydantic request/response |
+| `main.py` | Seluruh endpoint API |
+| `worker.py` | Loop antrian dan pipeline evaluasi |
+| `analysis.py` | Rumus kelancaran dan intonasi, tanpa LLM |
+| `scoring.py` | Penilaian tata bahasa dan kosakata |
+| `fixtures.json` | Data contoh untuk pengembangan frontend |
+| `speech_model.py` | Pemuat model terlatih, dengan jalur cadangan |
+| `make_test_audio.sh` | Generator berkas audio uji |
+| `try_it.py` | Coba pipeline suara di terminal, tanpa server |
+| `tests/` | Test otomatis, jalankan dengan `pytest` |
+
+## Menjalankan
+
+### Prasyarat
+
+- Python 3.11
+- PostgreSQL 14 ke atas
+- `ffmpeg` di PATH
+
+```bash
+# Ubuntu / WSL
+sudo apt install ffmpeg postgresql
+# macOS
+brew install ffmpeg postgresql
+```
+
+### Pemasangan
+
+```bash
+pip install -r requirements.txt
+
+cp .env.example .env
+# isi JWT_SECRET dan GEMINI_API_KEY di .env
+
+createdb amjchat
+psql -d amjchat -f schema.sql
+psql -d amjchat -f seed_questions.sql
+```
+
+### Menjalankan
+
+Dua terminal terpisah:
+
+```bash
+uvicorn main:app --reload --port 8000   # terminal 1
+python worker.py                         # terminal 2
+```
+
+Dokumentasi API otomatis: <http://localhost:8000/docs>
+
+## Pengujian
+
+### Test otomatis
+
+```bash
+pytest                 # 29 test unit, tanpa database
+```
+
+Untuk ikut menjalankan 29 test integrasi API:
+
+```bash
+createdb amjchat_test
+TEST_DATABASE_URL=postgresql://postgres@localhost/amjchat_test pytest
+```
+
+Test integrasi dilewati otomatis kalau `TEST_DATABASE_URL` tidak diisi, jadi
+`pytest` tetap hijau di mesin yang belum memasang PostgreSQL.
+
+| Berkas | Cakupan |
+| --- | --- |
+| `tests/test_analysis.py` | Rumus kelancaran dan intonasi, bobot skor, kasus batas |
+| `tests/test_speech_model.py` | Pemuatan model, jalur cadangan tanpa checkpoint, penskalaan |
+| `tests/test_api.py` | Seluruh endpoint, isolasi antar pengguna, semua jalur penolakan |
+
+### Berkas audio uji
+
+```bash
+./make_test_audio.sh rekaman.webm       # turunkan 10 berkas uji dari 1 rekaman
+```
+
+Berkas yang dihasilkan menguji jalur kode berbeda: jalur normal, rekaman
+terlalu pendek, hening, terpotong, rusak, serta dua kontainer audio yang
+dihasilkan Chrome dan Safari.
+
+### Coba cepat tanpa server
+
+```bash
+python try_it.py rekamanku.webm
+```
+
+Menjalankan pipeline suara langsung di terminal dan mencetak transkrip,
+skor, serta angka mentahnya. Tanpa database, tanpa API.
+
+## Catatan
+
+Tidak ada berkas audio pengguna yang masuk ke repositori ini. `AUDIO_DIR`
+menunjuk ke lokasi di luar folder repo, dan `.gitignore` menyaring seluruh
+berkas audio.
