@@ -55,6 +55,15 @@ def mati(pesan: str) -> None:
 
 
 def main() -> None:
+    if "--daftar" in sys.argv:
+        from google import genai
+
+        print("\nModel yang tersedia untuk akunmu:\n")
+        for m in genai.Client().models.list():
+            print(f"  {m.name.removeprefix('models/')}")
+        print("\nPasang pilihanmu lewat:  $env:GEMINI_MODEL = \"nama_model\"\n")
+        return
+
     if not os.getenv("GEMINI_API_KEY"):
         mati(
             "GEMINI_API_KEY belum dipasang.\n"

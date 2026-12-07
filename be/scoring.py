@@ -21,7 +21,10 @@ from pydantic import BaseModel, Field
 # Nama model berubah cukup sering. Cek daftar model terkini di
 # https://ai.google.dev/gemini-api/docs/models sebelum deploy; jangan menyalin
 # nama model dari tutorial lama.
-MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+# Nama model berubah dari waktu ke waktu, dan model lama bisa ditutup untuk
+# proyek baru. Kalau dapat 404, jalankan cek_gemini.py --daftar untuk melihat
+# apa yang tersedia di akunmu, lalu pasang GEMINI_MODEL di .env.
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
 _client: genai.Client | None = None
 
