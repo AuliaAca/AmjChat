@@ -23,6 +23,7 @@ TEST_DATABASE_URL ke database yang berisi data sungguhan.
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -123,7 +124,10 @@ def user(client, db):
 
 
 def _need_ffmpeg():
-    if subprocess.run(["which", "ffmpeg"], capture_output=True).returncode != 0:
+    # shutil.which, bukan perintah "which". Windows tidak punya "which", jadi
+    # subprocess-nya melempar FileNotFoundError dan test jadi error, bukan
+    # dilewati seperti yang dimaksud.
+    if shutil.which("ffmpeg") is None:
         pytest.skip("butuh ffmpeg di PATH")
 
 
