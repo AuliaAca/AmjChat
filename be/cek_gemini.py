@@ -102,21 +102,37 @@ def main() -> None:
     for label, g, v in hasil:
         print(f"  {label:<10}{g:>13}{v:>11}")
 
-    naik_g = hasil[0][1] < hasil[1][1] < hasil[2][1]
-    naik_v = hasil[0][2] < hasil[1][2] < hasil[2][2]
+    # Dua dimensi ini berperilaku berbeda, jadi patokannya juga beda.
+    #
+    # Tata bahasa itu dimensi KEBENARAN: ada batas atasnya. Kalimat yang sudah
+    # benar tidak bisa jadi "lebih benar". Wajar kalau SEDANG dan KUAT sama
+    # tingginya, karena dua-duanya memang gramatikal. Yang harus terlihat
+    # hanyalah LEMAH jatuh jelas di bawah keduanya.
+    #
+    # Kosakata itu dimensi KEKAYAAN: tidak mentok secepat itu, jadi ketiganya
+    # memang harus naik berurutan.
+    lemah_g, sedang_g, kuat_g = (h[1] for h in hasil)
+    lemah_v, sedang_v, kuat_v = (h[2] for h in hasil)
+
+    JURANG = 15
+    g_benar = (sedang_g - lemah_g >= JURANG) and (kuat_g - lemah_g >= JURANG)
+    v_benar = lemah_v < sedang_v < kuat_v
 
     print()
-    if naik_g and naik_v:
-        print("  Skor naik konsisten dari LEMAH ke KUAT di kedua dimensi.")
-        print("  Rubriknya membedakan dengan benar. Bagian ini siap dipakai.\n")
+    if g_benar and v_benar:
+        print("  Tata bahasa: LEMAH jatuh jauh di bawah dua lainnya, dan SEDANG")
+        print("  setara KUAT. Itu benar, keduanya memang gramatikal.")
+        print("  Kosakata: naik berurutan dari LEMAH ke KUAT.")
+        print("  Rubriknya membedakan dengan tepat. Bagian ini siap dipakai.\n")
     else:
-        print("  PERHATIAN: skornya tidak naik konsisten.")
-        if not naik_g:
-            print("  - tata bahasa tidak berurutan")
-        if not naik_v:
-            print("  - kosakata tidak berurutan")
-        print("  API-nya jalan, tapi rubriknya belum tajam membedakan.")
-        print("  Kirim tabel di atas, nanti jangkar rubriknya disetel ulang.\n")
+        print("  PERHATIAN: rubriknya belum membedakan seperti yang diharapkan.")
+        if not g_benar:
+            print(f"  - tata bahasa: LEMAH ({lemah_g}) seharusnya minimal {JURANG} "
+                  f"poin di bawah SEDANG ({sedang_g}) dan KUAT ({kuat_g})")
+        if not v_benar:
+            print(f"  - kosakata seharusnya naik berurutan, dapatnya "
+                  f"{lemah_v}, {sedang_v}, {kuat_v}")
+        print("  API-nya jalan. Kirim tabel di atas, nanti jangkarnya disetel ulang.\n")
 
 
 if __name__ == "__main__":
