@@ -58,8 +58,12 @@ def main() -> None:
     if "--daftar" in sys.argv:
         from google import genai
 
+        # Clientnya WAJIB disimpan di variabel. models.list() itu pager yang
+        # malas; kalau clientnya cuma sementara, dia keburu ditutup di tengah
+        # jalan dan httpx melempar "client has been closed".
+        klien = genai.Client()
         print("\nModel yang tersedia untuk akunmu:\n")
-        for m in genai.Client().models.list():
+        for m in klien.models.list():
             print(f"  {m.name.removeprefix('models/')}")
         print("\nPasang pilihanmu lewat:  $env:GEMINI_MODEL = \"nama_model\"\n")
         return
