@@ -88,12 +88,11 @@ def _score_dimension(rubric: str, question: str, transcript: str) -> DimensionSc
         contents=prompt,
         config={
             "temperature": 0,
-            "response_format": {
-                "text": {
-                    "mime_type": "application/json",
-                    "schema": DimensionScore.model_json_schema(),
-                }
-            },
+            # Nama field harus persis seperti ini. GenerateContentConfig
+            # menolak field asing, jadi "response_format" bikin crash sebelum
+            # permintaan dikirim.
+            "response_mime_type": "application/json",
+            "response_schema": DimensionScore,
         },
     )
     return DimensionScore.model_validate_json(response.text)
