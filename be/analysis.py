@@ -150,10 +150,14 @@ def acoustic_features(wav_path: str, sr: int = 16000) -> AcousticFeatures:
     """pyin akurat tapi lambat (beberapa detik untuk audio 2 menit di CPU)."""
     y, sr = librosa.load(wav_path, sr=sr, mono=True)
 
+    # Rentang dibatasi ke jangkauan suara bicara manusia. C6 (~1047 Hz) jauh
+    # terlalu lebar: pyin jadi sering mengunci harmonik, bukan nada dasarnya,
+    # dan satu kesalahan oktaf langsung menggeser 12 semitone. Itu membuat
+    # variasi pitch tampak jauh lebih besar daripada yang sebenarnya.
     f0, voiced_flag, _ = librosa.pyin(
         y,
-        fmin=librosa.note_to_hz("C2"),   # ~65 Hz, suara pria rendah
-        fmax=librosa.note_to_hz("C6"),   # ~1047 Hz, batas atas aman
+        fmin=65.0,    # batas bawah suara pria
+        fmax=400.0,   # batas atas suara wanita
         sr=sr,
     )
 
@@ -167,12 +171,23 @@ def acoustic_features(wav_path: str, sr: int = 16000) -> AcousticFeatures:
         # Konversi ke semitone relatif terhadap median: bandingkan variasi pitch
         # antar penutur dengan rentang suara berbeda secara adil.
         semitones = 12.0 * np.log2(voiced / f0_median)
-        f0_std_st = float(np.std(semitones))
+        # Sisa kesalahan oktaf dibuang. Ucapan manusia hampir tidak pernah
+        # menyimpang lebih dari satu oktaf dari nada tengahnya sendiri.
+        semitones = semitones[np.abs(semitones) <= 12.0]
+        f0_std_st = float(np.std(semitones)) if semitones.size else 0.0
         voiced_ratio = float(voiced.size / f0.size)
 
+    # Kestabilan volume HANYA dihitung pada bagian yang ada suaranya. Kalau
+    # jeda ikut dihitung, RMS-nya mendekati nol dan ragamnya meledak, sehingga
+    # penutur yang banyak berhenti dihukum dua kali: sekali di kelancaran,
+    # sekali lagi di intonasi.
     rms = librosa.feature.rms(y=y)[0]
-    rms_mean = float(np.mean(rms))
-    rms_cv = float(np.std(rms) / rms_mean) if rms_mean > 0 else 0.0
+    gerbang = 0.10 * float(np.percentile(rms, 95))
+    aktif = rms[rms > gerbang]
+    if aktif.size == 0:
+        aktif = rms
+    rms_mean = float(np.mean(aktif))
+    rms_cv = float(np.std(aktif) / rms_mean) if rms_mean > 0 else 0.0
 
     return AcousticFeatures(
         f0_median_hz=round(f0_median, 1),

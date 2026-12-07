@@ -41,7 +41,7 @@ logging.basicConfig(
 log = logging.getLogger("amjchat.worker")
 
 DATABASE_URL = os.environ["DATABASE_URL"]
-ENGINE_VERSION = os.getenv("ENGINE_VERSION", "fw-small-v1|gemini-flash|rubric-v1")
+ENGINE_VERSION = os.getenv("ENGINE_VERSION", "fw-small-v1|gemini-flash|rubric-v1|acoustic-v2")
 
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
 WHISPER_DEVICE = os.getenv("WHISPER_DEVICE", "cpu")
