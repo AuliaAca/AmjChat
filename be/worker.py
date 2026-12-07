@@ -27,8 +27,16 @@ import time
 from pathlib import Path
 
 import psycopg
+from dotenv import load_dotenv
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
+
+# WAJIB dipanggil sebelum baris mana pun membaca os.environ. pydantic-settings
+# di config.py memang membaca .env, tapi hasilnya hanya masuk ke objek settings,
+# TIDAK ke os.environ. Worker membaca DATABASE_URL langsung dari environment,
+# dan genai.Client() di scoring.py mencari GEMINI_API_KEY di sana juga. Tanpa
+# baris ini, .env tidak berpengaruh apa-apa untuk keduanya.
+load_dotenv()
 
 import analysis
 import scoring

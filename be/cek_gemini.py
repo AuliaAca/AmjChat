@@ -20,6 +20,10 @@ from __future__ import annotations
 import os
 import sys
 
+from dotenv import load_dotenv
+
+load_dotenv()  # .env -> os.environ, supaya tidak wajib pakai $env: tiap kali
+
 SOAL = "Tell me about your hometown. What is it like to live there?"
 
 CONTOH = [

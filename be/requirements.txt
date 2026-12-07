@@ -10,6 +10,7 @@ fastapi
 uvicorn[standard]
 psycopg[binary,pool]
 pydantic-settings
+python-dotenv           # worker.py memuat .env ke os.environ
 email-validator          # dibutuhkan EmailStr di schemas.py
 python-multipart         # dibutuhkan UploadFile untuk upload audio
 bcrypt                   # dipakai langsung, bukan lewat passlib
