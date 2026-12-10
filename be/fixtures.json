@@ -1,0 +1,156 @@
+{
+  "_readme": [
+    "AmjChat - data contoh untuk pengembangan. BUKAN dataset ML.",
+    "",
+    "Dipakai tiga kali:",
+    "  1. Frontend mendesain dan membangun dari file ini, tanpa menunggu backend jalan.",
+    "  2. Backend memakainya sebagai balasan endpoint stub dan seed test lokal.",
+    "  3. AI & Evaluation memakai strukturnya sebagai format test set (kolom sama,",
+    "     skor diganti skor penilai manusia).",
+    "",
+    "Semua angka di 'scores' dan 'metrics' dihitung dengan analysis.py yang asli,",
+    "jadi bentuk dan rentangnya persis seperti yang akan dihasilkan sistem.",
+    "",
+    "Sengaja beragam: ada skor tinggi, skor rendah, feedback pendek, feedback",
+    "panjang, transkrip panjang, dua jenis penolakan, error teknis, dan user",
+    "kosong. Desain yang hanya diuji dengan skor 92 akan pecah saat data asli masuk."
+  ],
+
+  "me": {
+    "id": 1,
+    "email": "jolin@example.ac.id",
+    "full_name": "Jolin",
+    "created_at": "2026-11-03T04:12:00Z"
+  },
+
+  "me_progress": {
+    "completed_exams": 3,
+    "average_score": 87.5,
+    "best_score": 95,
+    "series": [
+      { "label": "Week 1", "score": 78.0 },
+      { "label": "Week 2", "score": 84.5 },
+      { "label": "Week 3", "score": 87.0 },
+      { "label": "Week 4", "score": 92.7 }
+    ]
+  },
+
+  "me_progress_empty": {
+    "completed_exams": 0,
+    "average_score": null,
+    "best_score": null,
+    "series": []
+  },
+
+  "exam_start": {
+    "session_id": 42,
+    "started_at": "2026-12-01T10:30:00Z",
+    "questions": [
+      { "order": 1, "question_id": 1,  "text": "Tell me about your hometown. What is it like to live there?", "answer_seconds": 60 },
+      { "order": 2, "question_id": 7,  "text": "Describe a skill you learned recently and how you learned it.", "answer_seconds": 60 },
+      { "order": 3, "question_id": 13, "text": "Should university education be free? Explain your reasoning.", "answer_seconds": 120 },
+      { "order": 4, "question_id": 19, "text": "If you could change one thing about your city, what would it be and why?", "answer_seconds": 120 },
+      { "order": 5, "question_id": 25, "text": "Some people think social media harms real friendships. To what extent do you agree?", "answer_seconds": 120 }
+    ]
+  },
+
+  "responses": {
+    "_note": "Enam keadaan yang harus bisa ditangani UI.",
+
+    "scored_high": {
+      "response_id": 128,
+      "status": "scored",
+      "transcript": "I think university education should be free, or at least much cheaper than it is now. In my country many talented students finish high school with very good grades, but they cannot continue because their families simply cannot afford the fees. That is a loss for the whole country, not only for those families. If education were free, we would have more doctors, more engineers, more teachers in the places that need them most. Of course, somebody has to pay for it, and that usually means taxes. Some people argue that it is not fair to ask everyone to pay for something only some people use. I understand that argument, but I think an educated population benefits everyone, including people who never go to university. Better doctors treat everyone. Better engineers build roads everyone uses. So my position is that the government should at least cover tuition for public universities, and students can still pay for their own living costs if they are able to.",
+      "scores": {
+        "fluency": 92.3,
+        "grammar": 88.0,
+        "vocabulary": 92.0,
+        "intonation": 100.0,
+        "overall": 92.7
+      },
+      "metrics": {
+        "audio_sec": 117.88,
+        "speaking_sec": 115.28,
+        "word_count": 238,
+        "words_per_minute": 123.9,
+        "long_pauses": 4,
+        "long_pause_sec": 4.4,
+        "fillers": 4,
+        "fillers_per_100w": 1.7,
+        "speech_ratio": 0.606
+      },
+      "feedback": "Penyampaianmu lancar dan stabil. Pertahankan. Struktur kalimat benar dan konsisten, hanya ada satu kesalahan artikel. Kosakatamu variatif dengan beberapa kolokasi yang tepat.",
+      "engine_version": "fw-small-v1|gemini-flash|rubric-v1",
+      "scored_at": "2026-12-01T10:34:12Z"
+    },
+
+    "scored_low": {
+      "response_id": 129,
+      "status": "scored",
+      "transcript": "Um, my hometown is, um, nice place. There is many people and, uh, the food is good. I like the food. Um, how to say, the weather is hot but, uh, sometimes rain. My house is near the, um, market so it is easy to buy things. I live there since, uh, since I am small. I think it is, um, good place to live.",
+      "scores": {
+        "fluency": 33.2,
+        "grammar": 52.0,
+        "vocabulary": 48.0,
+        "intonation": 73.1,
+        "overall": 49.6
+      },
+      "metrics": {
+        "audio_sec": 89.06,
+        "speaking_sec": 87.02,
+        "word_count": 95,
+        "words_per_minute": 65.5,
+        "long_pauses": 14,
+        "long_pause_sec": 15.4,
+        "fillers": 11,
+        "fillers_per_100w": 11.6,
+        "speech_ratio": 0.32
+      },
+      "feedback": "Tempo bicaramu 66 kata/menit, di bawah rentang normal 110-150. Coba kurangi berpikir di tengah kalimat. Ada 14 jeda panjang (total 15.4 detik). Siapkan kerangka jawaban sebelum mulai. Kata pengisi seperti 'um' dan 'uh' muncul 11 kali. Ganti dengan diam sejenak. Subject-verb agreement masih sering keliru, misalnya 'there is many people'. Kosakata terbatas dan banyak kata diulang.",
+      "engine_version": "fw-small-v1|gemini-flash|rubric-v1",
+      "scored_at": "2026-12-01T10:36:40Z"
+    },
+
+    "processing": {
+      "response_id": 130,
+      "status": "processing"
+    },
+
+    "rejected_short": {
+      "response_id": 131,
+      "status": "rejected",
+      "reason": "audio_too_short",
+      "message": "Rekaman kurang dari 3 detik. Coba rekam ulang."
+    },
+
+    "rejected_truncated": {
+      "response_id": 132,
+      "status": "rejected",
+      "reason": "audio_truncated",
+      "message": "Rekaman terpotong saat dikirim. Periksa koneksi dan rekam ulang."
+    },
+
+    "failed": {
+      "response_id": 133,
+      "status": "failed",
+      "message": "Evaluasi gagal diproses. Coba kirim ulang jawabanmu."
+    }
+  },
+
+  "me_sessions": [
+    { "session_id": 42, "started_at": "2026-12-01T10:30:00Z", "finished_at": "2026-12-01T10:41:00Z", "status": "finished", "total_score": 92.7, "question_count": 5 },
+    { "session_id": 38, "started_at": "2026-11-24T09:05:00Z", "finished_at": "2026-11-24T09:17:00Z", "status": "finished", "total_score": 87.0, "question_count": 5 },
+    { "session_id": 31, "started_at": "2026-11-17T13:40:00Z", "finished_at": "2026-11-17T13:52:00Z", "status": "finished", "total_score": 84.5, "question_count": 5 },
+    { "session_id": 25, "started_at": "2026-11-10T08:15:00Z", "finished_at": null, "status": "abandoned", "total_score": null, "question_count": 2 }
+  ],
+
+  "_ui_checklist": [
+    "Skor 49.6 - piala dan badge 'Excellent!' harus berubah jadi apa?",
+    "Feedback scored_low panjangnya 5 kalimat, scored_high cuma 3 - kartunya melar atau scroll?",
+    "Transkrip scored_high 238 kata - tampil penuh, dipotong, atau di balik tombol?",
+    "me_progress_empty - grafik Your Progress untuk user baru isinya apa?",
+    "Dua jenis rejected punya pesan berbeda - keduanya perlu tombol rekam ulang",
+    "failed berbeda dari rejected: ini salah sistem, bukan salah user",
+    "Sesi 25 berstatus abandoned dengan total_score null - tampil di riwayat atau disembunyikan?"
+  ]
+}

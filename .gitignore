@@ -1,0 +1,51 @@
+# RAHASIA - jangan pernah ter-commit
+.env
+.env.local
+*.key
+*.pem
+credentials.json
+
+# Data pengguna
+storage/
+test_audio/
+*.webm
+*.m4a
+*.wav
+*.mp3
+
+# Model terlatih (besar, taruh di Releases atau Drive)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Catatan
+# amjchat_scorer.pt sengaja diabaikan karena ukurannya ratusan MB.
+# GitHub menolak file di atas 100 MB. Unggah ke GitHub Releases atau
+# Google Drive, lalu cantumkan tautannya di README.
+#
+# amjchat_training.ipynb JANGAN diabaikan - notebook beserta output-nya
+# adalah bukti eksperimen dijalankan, dan itu dinilai.
