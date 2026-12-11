@@ -1,0 +1,16 @@
+/* session */
+.ses{align-items:center;text-align:center;display:flex;flex-direction:column;gap:14px;min-height:530px;background:radial-gradient(circle at 50% 52%,rgba(190,170,255,.35),transparent 40%),var(--card)}
+.ses .hd{width:100%}
+.stage{position:relative;width:250px;height:250px;display:grid;place-items:center}
+.halo{position:absolute;border-radius:50%;transition:transform .12s}
+.h1{inset:0;background:rgba(190,170,255,.18)}
+.h2{inset:32px;background:rgba(190,170,255,.28)}
+.mic{position:relative;width:116px;height:116px;border-radius:50%;border:0;color:#fff;background:linear-gradient(135deg,var(--p2),#4a2fb8);box-shadow:0 0 0 13px rgba(122,92,240,.12),0 15px 32px rgba(91,63,208,.35);display:grid;place-items:center;transition:.2s}
+.mic:hover{transform:scale(1.06)}
+.mic.live{background:linear-gradient(135deg,#e5527a,#b7234f);box-shadow:0 0 0 13px rgba(229,82,122,.12)}
+.wave{display:flex;gap:4px;align-items:center;justify-content:center;height:50px;width:100%;max-width:520px;overflow:hidden}
+.wave i{width:3px;height:8px;border-radius:9px;background:var(--p2);opacity:.7;transition:height .1s}
+.tip{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600}
+.tip svg{color:#f0a800}
+.ses{background:radial-gradient(circle at 50% 50%,#efe9ff,rgba(255,255,255,0) 45%),#fff}
+@media(max-width:720px){.ses{min-height:0}}

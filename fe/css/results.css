@@ -1,0 +1,12 @@
+/* results */
+.cat4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cc{display:flex;flex-direction:column;gap:12px}
+.cc .row{flex-wrap:nowrap}
+.cc p{margin:0}
+.cs{display:flex;gap:8px;font-size:13px;color:var(--p);background:var(--c);padding:10px 12px;border-radius:12px;line-height:1.5}
+.cs svg{flex:none;margin-top:2px}
+@media(max-width:720px){.cat4{grid-template-columns:1fr}}
+@media(max-width:480px){.cc .row{flex-wrap:wrap}}
+.radar{width:100%;max-width:360px;margin:auto;display:block;height:auto}
+.cmp .tr{position:relative;overflow:visible}
+.cmp em{position:absolute;top:-4px;width:3px;height:16px;border-radius:3px;background:var(--d);transform:translateX(-50%)}

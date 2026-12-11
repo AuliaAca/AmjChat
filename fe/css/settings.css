@@ -1,0 +1,5 @@
+/* settings */
+.set{display:flex;flex-direction:column;gap:20px;max-width:540px}
+.lbl{display:flex;flex-direction:column;gap:9px;font-size:13px;font-weight:700;color:var(--m)}
+.lbl input{border:1px solid var(--line);background:var(--card);color:var(--t);border-radius:12px;padding:14px}
+.set{max-width:600px}

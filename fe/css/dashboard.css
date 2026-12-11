@@ -1,0 +1,8 @@
+/* dashboard */
+.dg{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.rs{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rs:last-child{border:0}
+.rs b{font-size:14px;display:block}
+.rs small{color:var(--m);font-size:12px}
+.rs .sc{font:700 18px Poppins,sans-serif;color:var(--p)}
+@media(max-width:1000px){.dg{grid-template-columns:1fr}}
