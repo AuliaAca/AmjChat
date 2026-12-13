@@ -5,7 +5,7 @@ terbuka secara lisan, sistem mentranskripsi jawabannya dan memberi skor
 kelancaran, intonasi, tata bahasa, dan kosakata beserta umpan balik.
 
 **COMP6826001 - Deep Learning**
-School of Computer Science, BINUS University, 2025/2026
+School of Computer Science, BINUS University, 2026/2027
 
 | Anggota | Peran |
 | --- | --- |
