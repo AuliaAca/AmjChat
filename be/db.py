@@ -26,6 +26,15 @@ pool = ConnectionPool(
     max_size=10,
     open=False,          # dibuka di lifespan FastAPI, bukan saat import
     kwargs={"row_factory": dict_row},
+    # Periksa koneksi sebelum diserahkan ke pemanggil. Tanpa ini, database
+    # yang memutus koneksinya dari sisi sana membuat permintaan pertama
+    # berikutnya gagal dengan AdminShutdown, padahal databasenya sehat.
+    # Ini wajib untuk database yang menidurkan diri saat nganggur seperti
+    # Neon, dan tetap berguna di PostgreSQL biasa setelah restart server.
+    check=ConnectionPool.check_connection,
+    # Lepas koneksi yang menganggur lebih dari 2 menit, supaya kolam tidak
+    # menyimpan koneksi basi lebih lama daripada umurnya di sisi server.
+    max_idle=120.0,
 )
 
 
